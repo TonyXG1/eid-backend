@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:15
+    container_name: pg-eid-local
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
+# docker compose up -d | Start the dv
+# docker exec -it pg-eid-local psql -U user -d mydb | Get into it through terminal

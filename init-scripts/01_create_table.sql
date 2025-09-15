@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS eid (
+  id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  number_eid CHAR(9) NOT NULL UNIQUE
+    CHECK (number_eid ~ '^[0-9]{9}$')
+);
